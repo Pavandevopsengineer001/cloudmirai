@@ -14,7 +14,7 @@ export function Testimonials() {
   const [selectedFilter, setSelectedFilter] = useState<string>('All Stories');
   const [mousePositions, setMousePositions] = useState<{ [key: string]: { x: number; y: number } }>({});
 
-  const handleMouseMove = (author: string, e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (author: string, e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setMousePositions((prev) => ({
       ...prev,

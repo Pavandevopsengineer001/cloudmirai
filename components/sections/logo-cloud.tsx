@@ -5,11 +5,22 @@ import { motion } from 'framer-motion';
 import { ShieldCheck, Award } from 'lucide-react';
 import { partners } from '@/config/site';
 
+// Explicit type definition for partners to satisfy TypeScript compiler
+export interface Partner {
+  name: string;
+  logo?: string;
+  tier?: string;
+  description?: string;
+}
+
 export function LogoCloud() {
   const [hoveredPartner, setHoveredPartner] = useState<string | null>(null);
 
+  // Cast imported partners to ensure TypeScript recognizes optional fields like logo
+  const partnerList = partners as Partner[];
+
   // Duplicate list to create a seamless infinite marquee loop
-  const marqueePartners = [...partners, ...partners];
+  const marqueePartners = [...partnerList, ...partnerList];
 
   return (
     <section className="relative overflow-hidden py-14 bg-white dark:bg-zinc-950 transition-colors duration-300">
