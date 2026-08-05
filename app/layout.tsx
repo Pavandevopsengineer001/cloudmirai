@@ -12,7 +12,7 @@ const inter = Inter({
   display: 'swap',
 });
 
-const siteUrl = 'https://cloudmirai.com';
+const siteUrl = 'https://cloud-mirai.netlify.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -83,19 +83,26 @@ export const viewport: { themeColor: { media: string; color: string }[]; width: 
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'CloudMirai Technologies Pvt. Ltd.',
-  alternateName: 'CloudMirai',
+  name: 'CloudMirai',
+  legalName: 'CloudMirai Technologies Pvt. Ltd.',
   url: siteUrl,
-  logo: `${siteUrl}/logo.png`,
+  logo: `${siteUrl}/cm-dark.png`,
   description:
-    'Premium cloud engineering, DevOps, AI, SRE, and staffing partner for enterprises.',
-  sameAs: ['https://www.linkedin.com/company/cloudmirai'],
+    'Enterprise cloud engineering, DevOps, AI infrastructure, SRE, and staffing partner.',
+  sameAs: ['https://www.linkedin.com/company/cloudmirai/'],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'sales',
     email: 'hello@cloudmirai.com',
     availableLanguage: ['English'],
   },
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'CloudMirai',
+  url: siteUrl,
 };
 
 export default function RootLayout({
@@ -119,9 +126,17 @@ export default function RootLayout({
           </div>
           <Toaster richColors position="top-right" />
         </ThemeProvider>
+        
+        {/* Organization Schema */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        
+        {/* WebSite Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </body>
     </html>
